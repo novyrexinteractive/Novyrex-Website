@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b1c">
-<meta name="description" content="Novyrex Interactive – Independent Game Development. Entdecke unsere Projekte und Neon Gunner.">
+<meta name="description" content="Novyrex Interactive – Independent Game Development. Entdecke Neon Gunner und RoboBot.">
 <title>Novyrex Interactive | Game Development</title>
 
 <style>
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -111,7 +111,7 @@ header {
 
 nav {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -123,7 +123,7 @@ nav a {
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-nav a:not(.nav-privacy)::after {
+nav a:not(.nav-privacy):not(.nav-drop-btn)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -134,12 +134,69 @@ nav a:not(.nav-privacy)::after {
   transition: width 0.25s ease;
 }
 
-nav a:not(.nav-privacy):hover::after {
+nav a:not(.nav-privacy):not(.nav-drop-btn):hover::after {
   width: 100%;
 }
 
 nav a:hover {
   color: #f08bff;
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-drop-btn {
+  list-style: none;
+  cursor: pointer;
+  color: #e5a4ff;
+  border: 1px solid #713c91;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(113, 60, 145, 0.14);
+  font-size: 13px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-drop-btn::-webkit-details-marker {
+  display: none;
+}
+
+.nav-drop-btn:hover,
+.nav-dropdown[open] .nav-drop-btn {
+  background: rgba(147, 51, 234, 0.28);
+  border-color: #d66bff;
+}
+
+.nav-drop-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 230px;
+  background: #161024;
+  border: 1px solid #6c348b;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+}
+
+.nav-drop-menu a {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.nav-drop-menu a:hover {
+  background: rgba(147, 51, 234, 0.22);
+  color: #ffffff;
+}
+
+.nav-drop-menu small {
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 nav .nav-privacy {
@@ -148,6 +205,7 @@ nav .nav-privacy {
   padding: 6px 12px;
   border-radius: 7px;
   background: rgba(113, 60, 145, 0.14);
+  font-size: 13px;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -204,13 +262,8 @@ nav .nav-privacy:hover {
   animation: heroStagger 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero h1 {
-  animation-delay: 0.08s;
-}
-
-.hero p {
-  animation-delay: 0.16s;
-}
+.hero h1 { animation-delay: 0.08s; }
+.hero p { animation-delay: 0.16s; }
 
 .hero-actions {
   display: flex;
@@ -293,10 +346,6 @@ nav .nav-privacy:hover {
   transform: translateY(-2px);
 }
 
-.button-secondary:active {
-  transform: scale(0.97);
-}
-
 section {
   padding: 88px 10%;
 }
@@ -359,10 +408,6 @@ section {
   box-shadow: 0 12px 32px rgba(168, 85, 247, 0.14);
 }
 
-.info-card:active {
-  transform: scale(0.985);
-}
-
 .info-card h3 {
   margin-bottom: 10px;
   color: #e9a5ff;
@@ -380,8 +425,13 @@ section {
     var(--bg-main);
 }
 
-.game-card {
+.games-stack {
+  display: grid;
+  gap: 22px;
   margin-top: 28px;
+}
+
+.game-card {
   padding: 36px;
   border-radius: 18px;
   border: 1px solid #6c348b;
@@ -440,6 +490,13 @@ section {
   animation: pulseBadge 3.2s ease-in-out infinite;
 }
 
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+}
+
 .vision {
   background: var(--bg-vision);
   text-align: center;
@@ -493,7 +550,7 @@ footer {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 12px 20px;
 }
 
 footer a {
@@ -504,7 +561,6 @@ footer a:hover {
   color: #e879f9;
 }
 
-/* Scroll-Reveal für mobile & desktop */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
@@ -531,16 +587,13 @@ footer a:hover {
 
   nav {
     justify-content: center;
-    gap: 10px 14px;
+    gap: 10px 12px;
   }
 
-  nav a {
-    font-size: 13px;
-  }
-
-  nav .nav-privacy {
-    padding: 5px 10px;
-    font-size: 12px;
+  .nav-drop-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .hero {
@@ -588,7 +641,12 @@ footer a:hover {
     gap: 20px;
   }
 
-  .game-card .button {
+  .card-actions {
+    width: 100%;
+  }
+
+  .card-actions .button,
+  .card-actions .button-secondary {
     width: 100%;
   }
 
@@ -604,7 +662,7 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -622,14 +680,28 @@ footer a:hover {
 <body>
 
 <header>
-  <div class="logo">NOVYREX <span>INTERACTIVE</span></div>
+  <a class="logo" href="#start">NOVYREX <span>INTERACTIVE</span></a>
 
   <nav>
     <a href="#start">Start</a>
     <a href="#ueber-uns">Über uns</a>
     <a href="#spiele">Spiele</a>
     <a href="#kontakt">Kontakt</a>
-    <a href="privacy.html" class="nav-privacy">Datenschutz</a>
+
+    <details class="nav-dropdown">
+      <summary class="nav-drop-btn">Datenschutz ▾</summary>
+      <div class="nav-drop-menu">
+        <a href="privacy.html">
+          <strong>Neon Gunner</strong>
+          <small>Datenschutzerklärung</small>
+        </a>
+        <a href="privacy-robobot.html">
+          <strong>RoboBot</strong>
+          <small>Datenschutz &amp; Impressum</small>
+        </a>
+      </div>
+    </details>
+
     <a href="terms.html" class="nav-privacy">Nutzungsbedingungen</a>
   </nav>
 </header>
@@ -651,7 +723,7 @@ footer a:hover {
   </p>
 
   <div class="hero-actions">
-    <a href="#spiele" class="button">Neon Gunner entdecken</a>
+    <a href="#spiele" class="button">Unsere Spiele entdecken</a>
     <a href="#ueber-uns" class="button-secondary">Mehr über uns</a>
   </div>
 </section>
@@ -675,12 +747,11 @@ footer a:hover {
     <p>
       <strong>Was uns wichtig ist:</strong> Ein faires Spielgefühl ohne unnötige Hürden,
       stabile Performance auf mobilen Geräten und ein Projekt, das Schritt für Schritt
-      mit neuen Ideen, Waffen, Gegnern und Events wächst.
+      mit neuen Ideen, Welten, Waffen und Events wächst.
     </p>
   </div>
 
   <div class="about-grid">
-
     <div class="info-card reveal">
       <h3>Eigenständige Ideen</h3>
       <p>
@@ -712,41 +783,72 @@ footer a:hover {
         Bugs, Performance-Wünsche und Ideen der Spieler.
       </p>
     </div>
-
   </div>
 </section>
 
 <section class="game-section" id="spiele">
-  <div class="eyebrow">Aktuelles Projekt</div>
+  <div class="eyebrow">Projekte</div>
   <h2 class="section-title reveal">Games in Development</h2>
 
   <p class="section-text reveal">
-    Unser aktueller Fokus liegt auf einem actionreichen Sci-Fi-Shooter für Android.
+    Unsere aktuellen Android-Projekte: ein actionreicher Sci-Fi-Shooter und ein atmosphärischer Hochformat-Endless-Runner.
   </p>
 
-  <div class="game-card reveal">
-    <div>
-      <div class="eyebrow">Mobile Action Shooter</div>
-      <h3>Neon Gunner</h3>
+  <div class="games-stack">
+    <div class="game-card reveal">
+      <div>
+        <div class="eyebrow">Mobile Action Shooter</div>
+        <h3>Neon Gunner</h3>
 
-      <p>
-        Ein futuristischer Mobile-Shooter mit hohem Tempo.
-        Weiche Gefahren aus, stelle dich wechselnden Gegnerwellen und
-        Bosskämpfen, schalte Waffen und Upgrades frei und meistere
-        immer anspruchsvollere Level.
-      </p>
+        <p>
+          Ein futuristischer Mobile-Shooter mit hohem Tempo.
+          Weiche Gefahren aus, stelle dich wechselnden Gegnerwellen und
+          Bosskämpfen, schalte Waffen und Upgrades frei und meistere
+          immer anspruchsvollere Level.
+        </p>
 
-      <div class="game-tags">
-        <span class="tag">Schnelle Action</span>
-        <span class="tag">Waffen &amp; Upgrades</span>
-        <span class="tag">Boss-Level &amp; Events</span>
-        <span class="tag">Für Mobile entwickelt</span>
+        <div class="game-tags">
+          <span class="tag">Schnelle Action</span>
+          <span class="tag">Waffen &amp; Upgrades</span>
+          <span class="tag">Boss-Level &amp; Events</span>
+          <span class="tag">Für Mobile entwickelt</span>
+        </div>
+
+        <span class="status">Release auf Google Play</span>
       </div>
 
-      <span class="status">Release auf Google Play</span>
+      <div class="card-actions">
+        <a href="#kontakt" class="button">Feedback &amp; Kontakt</a>
+        <a href="privacy.html" class="button-secondary">Datenschutz Neon Gunner</a>
+      </div>
     </div>
 
-    <a href="#kontakt" class="button">Feedback &amp; Kontakt</a>
+    <div class="game-card reveal">
+      <div>
+        <div class="eyebrow">Mobile Endless Runner · 9:16</div>
+        <h3>RoboBot</h3>
+
+        <p>
+          Ein dynamischer 3-Spur-Runner im Hochformat mit wechselnden Welten,
+          Wetter, 32 Modifikatoren, Shop, Trophäen und Maschinen-Bossphasen –
+          lokal gespeichert mit PlayerPrefs.
+        </p>
+
+        <div class="game-tags">
+          <span class="tag">Welten &amp; Wetter</span>
+          <span class="tag">32 Modifikatoren</span>
+          <span class="tag">Boss-Welt</span>
+          <span class="tag">Trophäen &amp; Shop</span>
+        </div>
+
+        <span class="status">Geschlossener Test</span>
+      </div>
+
+      <div class="card-actions">
+        <a href="privacy-robobot.html" class="button">Datenschutz RoboBot</a>
+        <a href="terms.html" class="button-secondary">Nutzungsbedingungen</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -770,7 +872,7 @@ footer a:hover {
   <h2 class="section-title reveal">Let's connect.</h2>
 
   <p class="reveal">
-    Du hast Fragen zu Neon Gunner, einen Bug entdeckt oder möchtest
+    Du hast Fragen zu Neon Gunner oder RoboBot, einen Bug entdeckt oder möchtest
     uns Feedback schicken? Schreib uns gerne direkt:
   </p>
 
@@ -787,7 +889,8 @@ footer a:hover {
   <span>Independent Game Development</span>
 
   <div class="footer-links">
-    <a href="privacy.html">Datenschutzerklärung</a>
+    <a href="privacy.html">Datenschutz: Neon Gunner</a>
+    <a href="privacy-robobot.html">Datenschutz: RoboBot</a>
     <a href="terms.html">Nutzungsbedingungen</a>
     <a href="mailto:Novyrexinteractive@gmail.com">Kontakt</a>
   </div>
