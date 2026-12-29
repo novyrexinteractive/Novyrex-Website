@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<meta name="description" content="RoboBot Nutzungsbedingungen von Novyrex Interactive.">
+<title>RoboBot Nutzungsbedingungen | Novyrex Interactive</title>
+
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg-main: #0c0914;
+  --bg-footer: #0a0710;
+  --surface: #191326;
+  --surface-soft: rgba(25, 19, 38, 0.78);
+  --border-subtle: #30213f;
+  --border-card: #352344;
+  --text-main: #f8f5ff;
+  --text-muted: #b9aec9;
+  --accent-purple: #c084fc;
+  --accent-pink: #f472b6;
+  --accent-glow: #d66bff;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 12%, rgba(168, 85, 247, 0.22), transparent 45%),
+    radial-gradient(ellipse at 15% 40%, rgba(236, 72, 153, 0.12), transparent 48%),
+    var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.78;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(12, 9, 20, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--accent-glow);
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav a {
+  color: #c9bfd5;
+  font-size: 14px;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover {
+  color: #f08bff;
+}
+
+nav .nav-pill {
+  color: #e5a4ff;
+  border: 1px solid #713c91;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(113, 60, 145, 0.16);
+}
+
+nav .nav-pill:hover {
+  background: rgba(147, 51, 234, 0.3);
+  border-color: var(--accent-glow);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 56px 6% 84px;
+}
+
+.eyebrow {
+  color: #e879f9;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.page-head {
+  margin-bottom: 32px;
+}
+
+.page-head h1 {
+  font-size: clamp(32px, 5.5vw, 52px);
+  line-height: 1.12;
+  margin: 12px 0 12px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.callout {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(147, 51, 234, 0.14);
+  border-left: 3px solid var(--accent-glow);
+  border-top: 1px solid rgba(192, 132, 252, 0.25);
+  border-right: 1px solid rgba(192, 132, 252, 0.25);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+  color: #f3e4ff;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 21px;
+  color: #e9a5ff;
+  margin: 28px 0 10px;
+}
+
+h2:first-child {
+  margin-top: 0;
+}
+
+p {
+  color: #d8cee6;
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+p a {
+  color: #ed9bff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+p a:hover {
+  color: #ffd0ff;
+}
+
+ul {
+  padding-left: 20px;
+  margin: 6px 0 16px;
+  color: #d8cee6;
+  font-size: 15px;
+}
+
+li + li {
+  margin-top: 7px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #9333ea, #db2777);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(168, 85, 247, 0.34);
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 9px;
+  border: 1px solid #593578;
+  background: var(--surface-soft);
+  color: #f0d8ff;
+  font-weight: bold;
+  font-size: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.button-secondary:hover {
+  border-color: var(--accent-glow);
+  background: rgba(56, 32, 77, 0.75);
+}
+
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #9689a5;
+  font-size: 13px;
+  background: var(--bg-footer);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer a:hover {
+  color: #e879f9;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 14px 5%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 10px 12px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .actions .button,
+  .actions .button-secondary {
+    width: 100%;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 6%;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">NOVYREX <span>INTERACTIVE</span></a>
+
+  <nav>
+    <a href="index.html">Startseite</a>
+    <a href="privacy-robobot.html">Datenschutz</a>
+    <a href="#nutzungsbedingungen" class="nav-pill">Nutzungsbedingungen</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="eyebrow">RoboBot Rechtliches</div>
+    <h1>Nutzungsbedingungen für <span class="gradient">RoboBot</span></h1>
+    <div class="meta">Stand: Dezember 2026 · Gilt für den geschlossenen Test und künftige Versionen</div>
+  </div>
+
+  <div class="callout">
+    <strong>Wichtiger Hinweis:</strong> Mit dem Herunterladen, Starten oder Nutzen von RoboBot erklären Sie sich mit diesen Nutzungsbedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie die App bitte nicht weiter.
+  </div>
+
+  <section class="card" id="nutzungsbedingungen">
+    <h2>1. Geltungsbereich und Anbieter</h2>
+    <p>
+      Diese Nutzungsbedingungen gelten für die mobile Anwendung RoboBot von Novyrex Interactive. Sie regeln die Nutzung des Spiels im Rahmen des geschlossenen Tests sowie in späteren Veröffentlichungen über Google Play. Hinweise zur Verarbeitung von Daten finden Sie separat in der <a href="privacy-robobot.html">Datenschutzerklärung von RoboBot</a>.
+    </p>
+
+    <h2>2. Geschlossener Test und Weiterentwicklung</h2>
+    <p>
+      RoboBot befindet sich in aktiver Entwicklung. Im Rahmen des geschlossenen Tests können Fehler, Balancing Änderungen, vorübergehende Ausfälle oder Anpassungen an Spielinhalten auftreten. Wir behalten uns vor, Funktionen, Welten, Shop Inhalte, Belohnungen oder Spielmechaniken jederzeit zu ändern, zu erweitern oder einzustellen.
+    </p>
+
+    <h2>3. Nutzungsrecht und Urheberrecht</h2>
+    <p>
+      Wir gewähren Ihnen ein einfaches, nicht übertragbares und widerrufliches Recht, RoboBot auf Ihrem persönlichen Endgerät für private, nicht kommerzielle Zwecke zu spielen. Sämtliche Inhalte des Spiels, insbesondere Programmcode, Grafiken, Modelle, Texte, Benutzeroberflächen, Sounds und Musik, bleiben geistiges Eigentum von Novyrex Interactive oder den jeweiligen Rechteinhabern.
+    </p>
+
+    <h2>4. Erlaubte und unzulässige Nutzung</h2>
+    <p>
+      Sie verpflichten sich, RoboBot fair und nur im vorgesehenen Rahmen zu nutzen. Insbesondere ist es nicht gestattet:
+    </p>
+    <ul>
+      <li>die App zu verändern, zu dekompilieren, zu kopieren oder unerlaubt weiterzuverbreiten;</li>
+      <li>Cheats, Manipulationen, automatisierte Werkzeuge oder fehlerhafte Spielstände gezielt auszunutzen;</li>
+      <li>Teile des Spiels oder dessen Markenauftritt ohne ausdrückliche Zustimmung kommerziell zu verwenden.</li>
+    </ul>
+
+    <h2>5. Spielstände, virtuelle Inhalte und lokales Speichern</h2>
+    <p>
+      Spielstände, Highscores, Trophäen, Münzen und freigeschaltete Gegenstände im Spiel sind rein virtuelle Inhalte ohne realen Geldwert. Da der Spielstand lokal auf Ihrem Gerät gespeichert wird, kann er durch Löschen der App Daten, eine Deinstallation, einen Gerätewechsel oder technische Probleme verloren gehen. Ein Anspruch auf Wiederherstellung besteht nicht.
+    </p>
+
+    <h2>6. Haftung</h2>
+    <p>
+      Wir stellen RoboBot im Rahmen des geschlossenen Tests nach bestem Wissen zur Verfügung. Eine Haftung für leichte Fahrlässigkeit sowie für mittelbare Schäden, Datenverluste oder entgangene Spielstände ist ausgeschlossen, soweit nicht gesetzlich zwingend gehaftet wird, etwa bei Verletzung von Leben, Körper oder Gesundheit oder bei Vorsatz und grober Fahrlässigkeit.
+    </p>
+
+    <h2>7. Änderungen dieser Bedingungen</h2>
+    <p>
+      Wir können diese Nutzungsbedingungen anpassen, wenn sich der Funktionsumfang von RoboBot, die Art der Bereitstellung oder rechtliche Vorgaben ändern. Die jeweils aktuelle Fassung wird auf dieser Seite veröffentlicht.
+    </p>
+
+    <h2>8. Kontakt</h2>
+    <p>
+      Bei Fragen zu diesen Nutzungsbedingungen, zu Fehlern im Spiel oder zu rechtlichen Hinweisen erreichen Sie uns jederzeit unter <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>.
+    </p>
+
+    <div class="actions">
+      <a href="index.html" class="button">Zurück zur Startseite</a>
+      <a href="privacy-robobot.html" class="button-secondary">Datenschutzerklärung RoboBot</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Novyrex Interactive</span>
+  <span>RoboBot Nutzungsbedingungen</span>
+  <div class="footer-links">
+    <a href="index.html">Startseite</a>
+    <a href="privacy-robobot.html">Datenschutz RoboBot</a>
+    <a href="mailto:Novyrexinteractive@gmail.com">Kontakt</a>
+  </div>
+</footer>
+
+</body>
+</html>
