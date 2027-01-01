@@ -210,11 +210,6 @@ code {
   border-radius: 5px;
 }
 
-.placeholder {
-  color: #f472b6;
-  font-weight: bold;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -333,56 +328,61 @@ footer a:hover {
   <div class="page-head">
     <div class="eyebrow">RoboBot Rechtliches</div>
     <h1>Datenschutzerklärung und <span class="gradient">Impressum</span></h1>
-    <div class="meta">Stand: Dezember 2026 · Gilt für das Spiel RoboBot im geschlossenen Test</div>
+    <div class="meta">Stand: Januar 2027 · Gilt für das Spiel RoboBot (inkl. geschlossener Test)</div>
   </div>
 
   <div class="callout">
-    <strong>Hinweis zum geschlossenen Test:</strong> RoboBot befindet sich aktuell in einem geschlossenen Test. Der Hinweis darauf sowie Spielstände, Einstellungen und Freischaltungen werden lokal über <code>PlayerPrefs</code> auf Ihrem Gerät gespeichert. Weder wir noch eigene Server greifen auf diese Einträge zu.
+    <strong>Kurzüberblick:</strong> RoboBot speichert Einstellungen und Spielstände lokal über <code>PlayerPrefs</code> auf Ihrem Gerät. Für Online-Funktionen wie Anmeldung, Cloud-Speicherung und Ranglisten werden Google Play Games Services sowie Unity Gaming Services eingesetzt.
   </div>
 
   <section class="card" id="datenschutz">
     <h2>1. Verantwortliche Stelle</h2>
     <p>
-      Verantwortlich für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Seite und dem geschlossenen Test von RoboBot ist Novyrex Interactive, vertreten durch <span class="placeholder">Elias Dorge</span>, <span class="placeholder">Landgrabenstrasse 5</span>, <span class="placeholder">99734 Nordhausen</span>, Deutschland. Für Rückfragen erreichen Sie uns unter <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>.
+      Verantwortlich für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Webseite und dem Spiel RoboBot ist Novyrex Interactive, vertreten durch Elias Dorge, Landgrabenstrasse 5, 99734 Nordhausen, Deutschland. Für Rückfragen und Datenschutzanliegen erreichen Sie uns unter <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>.
     </p>
 
-    <h2>2. Lokale Speicherung über PlayerPrefs und fehlender eigener Zugriff</h2>
+    <h2>2. Lokale Speicherung über PlayerPrefs</h2>
     <p>
-      RoboBot betreibt nach aktuellem Stand keine eigenen Backend Server zur Erfassung, Profilbildung oder Auswertung von Nutzerdaten. Alle Spielstände, Rekorde, Shop Auswahlen, Grafikstufen, Trophäen, Spracheinstellungen sowie der Statushinweis zum geschlossenen Test werden ausschließlich lokal auf Ihrem Gerät über Unity <code>PlayerPrefs</code> abgelegt.
+      Bestimmte Spielstände, Shop-Auswahlen, Grafikstufen, Trophäen, Spracheinstellungen sowie Statushinweise zum geschlossenen Test werden lokal über Unity <code>PlayerPrefs</code> auf Ihrem Gerät gespeichert.
     </p>
     <ul>
-      <li>Weder der Entwickler noch unsere Infrastruktur haben Zugriff auf Ihre lokal gespeicherten <code>PlayerPrefs</code> Werte.</li>
-      <li>Wenn Sie die App Daten löschen oder RoboBot deinstallieren, werden diese lokalen Einträge in der Regel vollständig entfernt.</li>
+      <li>Wenn Sie die App-Daten löschen oder RoboBot deinstallieren, werden diese lokalen Einträge in der Regel entfernt.</li>
+      <li>Unabhängig davon können serverseitige Konten, Spielstände oder Ranglisteneinträge bestehen bleiben, bis sie gelöscht werden.</li>
     </ul>
 
-    <h2>3. Engine und Plattformdienste von Unity</h2>
+    <h2>3. Anmeldung über Google Play Games Services</h2>
     <p>
-      RoboBot wird mit der Spiel Engine von Unity erstellt. Auch wenn unser eigener Spielcode keine Daten an Entwickler Server überträgt, kann im Rahmen der Laufzeit, des Renderings oder technischer Systemfunktionen nicht pauschal ausgeschlossen werden, dass Unity selbst technische Informationen verarbeitet. Details dazu entnehmen Sie der <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Unity</a>.
+      Für die Authentifizierung und die Einbindung von Google-Play-Funktionen nutzt RoboBot Google Play Games Services (inkl. OAuth-Token-Prüfung und Integritäts-/Anti-Piracy-Checks). Dabei werden plattformseitig erforderliche Identifikations- und Authentifizierungsdaten zwischen Ihrem Gerät, Google und unseren Backend-Diensten verarbeitet. Näheres regelt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
     </p>
 
-    <h2>4. Verteilung und Dienste über Google Play</h2>
+    <h2>4. Unity Gaming Services (Authentication, Cloud Save, Cloud Code, Leaderboards)</h2>
     <p>
-      Die Bereitstellung von RoboBot als geschlossener Test sowie Updates, Installationen und gegebenenfalls Plattformbezogene Systemfunktionen erfolgen über Google Play. Welche Daten Google dabei im eigenen Verantwortungsbereich verarbeitet, regelt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
+      Für Online-Spielerkonten, Cloud-Spielstände, serverseitige Spiellogik (Cloud Code) sowie Ranglisten nutzt RoboBot Unity Gaming Services (UGS). Verarbeitet werden dabei insbesondere technische Spieler-IDs, Authentifizierungsnachweise, Punktestände/Ranglisteneinträge sowie Diagnose- und Telemetriedaten, soweit aktiviert. Details entnehmen Sie der <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Unity</a>.
     </p>
 
-    <h2>5. Lokale Funktionen, Benachrichtigungen und Berechtigungen</h2>
+    <h2>5. Verteilung über Google Play</h2>
     <p>
-      Je nach Konfiguration auf Ihrem Gerät nutzt RoboBot lokale Funktionen wie Gerätevibration sowie auf Wunsch lokale Erinnerungen für tägliche Missionen. Beide Funktionen lassen sich in den App Einstellungen sowie in den Android Systemeinstellungen jederzeit abschalten.
+      Bereitstellung, geschlossene Tests, Updates und App-Signierung erfolgen über Google Play. Welche Daten Google im eigenen Verantwortungsbereich verarbeitet, ergibt sich aus der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
     </p>
 
-    <h2>6. Speicherdauer und Rechtsgrundlage</h2>
+    <h2>6. Lokale Funktionen, Benachrichtigungen und Berechtigungen</h2>
     <p>
-      Soweit im Rahmen der Bereitstellung dieser Webseite oder des geschlossenen Tests überhaupt technische Verarbeitungen stattfinden, erfolgen diese zur Bereitstellung der angeforderten Inhalte, zur Wahrung berechtigter Interessen an einem stabilen Betrieb oder auf Grundlage Ihrer Einwilligung, sofern eine solche abgefragt wird. Lokale <code>PlayerPrefs</code> Daten bleiben bis zur Änderung oder Löschung durch Sie auf dem Gerät gespeichert.
+      Je nach Gerätekonfiguration nutzt RoboBot lokale Funktionen wie Gerätevibration sowie auf Wunsch lokale Erinnerungen für tägliche Missionen. Beide Funktionen lassen sich in den App-Einstellungen und in den Android-Systemeinstellungen jederzeit deaktivieren.
     </p>
 
-    <h2>7. Ihre Rechte als betroffene Person</h2>
+    <h2>7. Speicherdauer und Rechtsgrundlage</h2>
     <p>
-      Im Rahmen der geltenden Datenschutzgesetze haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen. Außerdem steht Ihnen ein Beschwerderecht bei einer zuständigen Datenschutz Aufsichtsbehörde zu. Lokale Spielstände können Sie direkt auf Ihrem Gerät zurücksetzen.
+      Die Verarbeitung erfolgt – soweit anwendbar – zur Bereitstellung der angeforderten Spiel- und Online-Funktionen (Art. 6 Abs. 1 lit. b DSGVO), zur Wahrung berechtigter Interessen an Sicherheit, Missbrauchsschutz und Stabilität (Art. 6 Abs. 1 lit. f DSGVO) oder auf Grundlage einer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Lokale <code>PlayerPrefs</code>-Daten bleiben bis zur Änderung oder Löschung auf dem Gerät; Cloud- und Ranglistendaten werden so lange vorgehalten, wie sie für den Spielbetrieb erforderlich sind oder bis eine Löschung erfolgt.
     </p>
 
-    <h2>8. Änderungen dieser Datenschutzerklärung</h2>
+    <h2>8. Ihre Rechte als betroffene Person</h2>
     <p>
-      Sobald sich der Funktionsumfang von RoboBot ändert, etwa durch einen öffentlichen Release, zusätzliche Plattformdienste, Analysewerkzeuge oder Werbung, wird diese Datenschutzerklärung entsprechend aktualisiert.
+      Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen bestimmte Verarbeitungen. Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu. Für Löschwünsche zu Online-Konten oder Ranglisteneinträgen wenden Sie sich bitte per E-Mail an <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>.
+    </p>
+
+    <h2>9. Änderungen dieser Datenschutzerklärung</h2>
+    <p>
+      Bei Änderungen am Funktionsumfang von RoboBot – etwa nach dem geschlossenen Test, bei neuen Diensten, Analysewerkzeugen oder Werbung – wird diese Datenschutzerklärung aktualisiert.
     </p>
   </section>
 
@@ -390,17 +390,14 @@ footer a:hover {
     <h2>Impressum</h2>
     <p>
       <strong>Angaben gemäß den gesetzlichen Vorgaben:</strong><br>
-      <span class="placeholder">Elias Dorge</span><br>
-      <span class="placeholder">Landgrabenstrasse 5</span><br>
-      <span class="placeholder">99734 Nordhausen</span><br>
+      Elias Dorge<br>
+      Landgrabenstrasse 5<br>
+      99734 Nordhausen<br>
       Deutschland
     </p>
     <p>
       <strong>Kontakt:</strong><br>
-      E Mail: <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>
-    </p>
-    <p class="meta" style="margin-bottom:0;">
-   
+      E-Mail: <a href="mailto:Novyrexinteractive@gmail.com">Novyrexinteractive@gmail.com</a>
     </p>
 
     <div class="actions">
@@ -411,8 +408,8 @@ footer a:hover {
 </main>
 
 <footer>
-  <span>© 2026 Novyrex Interactive</span>
-  <span>RoboBot geschlossener Test</span>
+  <span>© 2027 Novyrex Interactive</span>
+  <span>RoboBot</span>
   <div class="footer-links">
     <a href="index.html">Startseite</a>
     <a href="terms.html">Nutzungsbedingungen</a>
